@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+    }
+
+    .dashboard-header h2 {
+        color: #2575fc;
+        font-weight: 700;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .dashboard-buttons {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .btn-dashboard {
+        display: inline-block;
+        background: linear-gradient(to right, #6a11cb, #2575fc);
+        color: white;
+        font-weight: 600;
+        border-radius: 50px;
+        padding: 0.5rem 1.5rem;
+        margin: 0.25rem;
+        transition: all 0.3s ease-in-out;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        text-align: center;
+    }
+
+    .btn-dashboard:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        color: white;
+        text-decoration: none;
+    }
+
+    .section-title {
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+        color: #6a11cb;
+        font-weight: 600;
+    }
+
+    .list-group-item {
+        border-radius: 10px;
+        margin-bottom: 0.5rem;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+        padding: 0.75rem 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .list-group-item span.status {
+        font-weight: 600;
+        padding: 0.25rem 0.5rem;
+        border-radius: 5px;
+        color: white;
+    }
+
+    .status.To\ Do { background-color: #ff6b6b; }
+    .status.In\ Progress { background-color: #feca57; }
+    .status.Completed { background-color: #1dd1a1; }
+
+    @media (max-width: 576px) {
+        .dashboard-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .dashboard-buttons {
+            width: 100%;
+            margin-top: 1rem;
+        }
+        
+        .btn-dashboard {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="dashboard-header">
+    <h2>Dashboard</h2>
+    <div class="dashboard-buttons">
+        <a href="{{ url_for('main.new_project') }}" class="btn-dashboard">Create New Project</a>
+        <a href="{{ url_for('main.new_task') }}" class="btn-dashboard">Create New Task</a>
+    </div>
+</div>
+
+<h3 class="section-title">Your Projects</h3>
+<ul class="list-group">
+    {% for project in projects %}
+        <li class="list-group-item">
+            <span>{{ project.name }}</span>
+            <span>{{ project.description }}</span>
+        </li>
+    {% else %}
+        <li class="list-group-item text-muted">No projects found.</li>
+    {% endfor %}
+</ul>
+
+<h3 class="section-title">Your Tasks</h3>
+<ul class="list-group">
+    {% for task in tasks %}
+        <li class="list-group-item">
+            <span>{{ task.title }}</span>
+            <span class="status {{ task.status|replace(' ', '\\ ') }}">{{ task.status }}</span>
+            <span>{{ task.due_date.strftime('%Y-%m-%d') if task.due_date else 'No Due Date' }}</span>
+        </li>
+    {% else %}
+        <li class="list-group-item text-muted">No tasks found.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
